@@ -12,14 +12,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: "1.27.0"
-      - name: Vet
-        run: go vet ./...
-      - name: Test (core)
-        run: go test ./...
-      - name: Test (rtkcompat)
-        working-directory: rtkcompat
-        run: go test ./...
+          go-version-file: go.mod
+      - name: Verify both modules
+        run: ./scripts/verify.sh
 
   rtk-parity:
     runs-on: ubuntu-latest
@@ -31,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: "1.27.0"
+          go-version-file: go.mod
       - name: Check specs/rtk.json against upstream rtk
         working-directory: rtkcompat
         run: go run ./cmd/rtksync -check
