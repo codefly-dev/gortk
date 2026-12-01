@@ -587,7 +587,7 @@ Reference filters: `go test` (code), `golangci-lint`, `git push`, `git status`
 argv and shell-line commands. Runtime features: secret redaction (`Redactor`),
 normalization, full-output recovery (`Sink`), savings (`Stats`), discovery
 (`Discovery`), grouping, ultra-compact. Re-sync rtk's catalog with `go generate
-./...`; run the suite with `go test ./...`.
+./...`; run the required CI gate with `./scripts/verify.sh`. It runs vet and tests the root and compatibility modules using the Go version in the root go.mod.
 
 ## License
 

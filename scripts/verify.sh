@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export GOWORK=off
+GOTOOLCHAIN=go$(awk '$1 == "go" { print $2; exit }' go.mod)
+export GOTOOLCHAIN
+go vet ./...
+go test ./...
+go -C rtkcompat test ./...
