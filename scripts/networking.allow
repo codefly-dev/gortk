@@ -1,0 +1,1 @@
+vector	testdata/rtk_fixtures.json	localhost:1523	Imported Liquibase stdout fixture checks that filtering preserves JDBC status text.
